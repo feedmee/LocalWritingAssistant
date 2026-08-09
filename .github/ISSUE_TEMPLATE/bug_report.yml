@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem without private user content.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste user text, clipboard contents, documents, recordings, API keys, model files, or raw logs here.
+  - type: input
+    id: version
+    attributes:
+      label: LWA version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use synthetic text such as “example sentence”.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

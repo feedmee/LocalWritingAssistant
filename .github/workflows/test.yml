@@ -1,0 +1,25 @@
+name: Windows tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081 # v5
+        with:
+          enable-cache: true
+      - name: Run test suite
+        shell: pwsh
+        run: .\scripts\test.ps1
+      - name: Check repository whitespace
+        shell: pwsh
+        run: git diff --check

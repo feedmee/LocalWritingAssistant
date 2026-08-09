@@ -1,0 +1,41 @@
+# Build and test output
+**/bin/
+**/obj/
+TestResults/
+artifacts/
+publish/
+
+# Project-local tools and runtime data
+.tools/
+.local/
+.worktrees/
+/runtime/
+verified-assets/
+
+# Models and native runtime archives must never enter Git
+*.gguf
+*.safetensors
+llama-*-bin-*.zip
+cudart-llama-*.zip
+
+# User settings, logs, dumps, and secrets
+*.user
+*.log
+*.dmp
+*.tmp
+.env
+.env.*
+settings.local.json
+
+# IDE and OS state
+.vs/
+.vscode/
+.idea/
+*.suo
+Thumbs.db
+Desktop.ini
+*.pyc
+.coverage
+.pytest_cache/
+.ruff_cache/
+coverage.xml
